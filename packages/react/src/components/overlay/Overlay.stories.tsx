@@ -4,14 +4,13 @@ import { Dialog } from "./Dialog";
 import { Tooltip } from "./Tooltip";
 import { Toast, ToastRegion } from "./Toast";
 import { Button } from "../buttons/Button";
-import { Stack } from "../layout/Stack";
 
 const meta: Meta = {
   title: "Overlay",
 };
 export default meta;
 
-function DialogDemo() {
+function DialogDemo({ title, body }: { title: string; body: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -19,7 +18,7 @@ function DialogDemo() {
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        title="削除の確認"
+        title={title}
         footer={
           <>
             <Button variant="secondary" onClick={() => setOpen(false)}>
@@ -31,29 +30,59 @@ function DialogDemo() {
           </>
         }
       >
-        この操作は元に戻せません。
+        {body}
       </Dialog>
     </>
   );
 }
 
-export const DialogExample: StoryObj = { render: () => <DialogDemo /> };
+export const DialogPlayground: StoryObj<typeof DialogDemo> = {
+  name: "Dialog",
+  render: (args) => <DialogDemo {...args} />,
+  args: {
+    title: "削除の確認",
+    body: "この操作は元に戻せません。",
+  },
+  argTypes: {
+    title: { control: "text" },
+    body: { control: "text" },
+  },
+};
 
-export const TooltipExample: StoryObj = {
-  render: () => (
-    <Tooltip content="保存する">
+export const TooltipPlayground: StoryObj<typeof Tooltip> = {
+  name: "Tooltip",
+  render: (args) => (
+    <Tooltip {...args}>
       <Button variant="secondary">Hover me</Button>
     </Tooltip>
   ),
+  args: {
+    content: "保存する",
+    placement: "top",
+    open: false,
+  },
+  argTypes: {
+    content: { control: "text" },
+    placement: { control: "select", options: ["top", "bottom"] },
+    open: { control: "boolean" },
+  },
 };
 
-export const ToastExamples: StoryObj = {
-  render: () => (
+export const ToastPlayground: StoryObj<typeof Toast> = {
+  name: "Toast",
+  render: (args) => (
     <ToastRegion>
-      <Toast title="保存しました" onClose={() => {}} />
-      <Toast tone="danger" title="エラーが発生しました">
-        入力内容を確認してください。
-      </Toast>
+      <Toast {...args} />
     </ToastRegion>
   ),
+  args: {
+    tone: "default",
+    title: "保存しました",
+    children: "",
+  },
+  argTypes: {
+    tone: { control: "select", options: ["default", "success", "warning", "danger", "info"] },
+    title: { control: "text" },
+    children: { control: "text" },
+  },
 };

@@ -4,42 +4,44 @@ import { Text } from "./Text";
 import { Prose } from "./Prose";
 import { Caption } from "./Caption";
 import { Link } from "./Link";
-import { Stack } from "../layout/Stack";
 
 const meta: Meta = {
   title: "Typography",
 };
 export default meta;
 
-export const Headings: StoryObj = {
-  render: () => (
-    <Stack gap={4}>
-      <Heading size="display-xl">線の記憶</Heading>
-      <Heading size="display">線の記憶</Heading>
-      {[1, 2, 3, 4, 5, 6].map((level) => (
-        <Heading key={level} level={level as 1 | 2 | 3 | 4 | 5 | 6}>
-          Heading level {level}
-        </Heading>
-      ))}
-    </Stack>
-  ),
+export const HeadingPlayground: StoryObj<typeof Heading> = {
+  name: "Heading",
+  render: (args) => <Heading {...args} />,
+  args: {
+    children: "線の記憶",
+    level: 2,
+  },
+  argTypes: {
+    children: { control: "text" },
+    level: { control: "select", options: [1, 2, 3, 4, 5, 6] },
+  },
 };
 
-export const TextVariants: StoryObj = {
-  render: () => (
-    <Stack gap={3}>
-      <Text size="lead">この操作は元に戻せません。</Text>
-      <Text>本文テキストです。Inter Bold と Noto Sans JP Bold。</Text>
-      <Text size="small">小さいテキスト。</Text>
-      <Text size="caption">キャプションテキスト。</Text>
-      <Text tone="muted">muted トーン。</Text>
-      <Text tone="subtle">subtle トーン。</Text>
-      <Text tone="danger">danger トーン。</Text>
-    </Stack>
-  ),
+export const TextPlayground: StoryObj<typeof Text> = {
+  name: "Text",
+  render: (args) => <Text {...args} />,
+  args: {
+    children: "この操作は元に戻せません。",
+    size: "body",
+    tone: "default",
+    measure: false,
+  },
+  argTypes: {
+    children: { control: "text" },
+    size: { control: "select", options: ["lead", "body", "small", "caption"] },
+    tone: { control: "select", options: ["default", "muted", "subtle", "danger"] },
+    measure: { control: "boolean" },
+  },
 };
 
-export const ProseExample: StoryObj = {
+export const ProsePlayground: StoryObj<typeof Prose> = {
+  name: "Prose",
   render: () => (
     <Prose>
       <h2>見出し</h2>
@@ -49,25 +51,33 @@ export const ProseExample: StoryObj = {
   ),
 };
 
-export const CaptionExample: StoryObj = {
-  render: () => (
-    <Stack gap={3}>
-      <Caption index="01">Exhibition</Caption>
-      <Caption rule>Section</Caption>
-    </Stack>
-  ),
+export const CaptionPlayground: StoryObj<typeof Caption> = {
+  name: "Caption",
+  render: (args) => <Caption {...args} />,
+  args: {
+    children: "Exhibition",
+    index: "01",
+    rule: false,
+  },
+  argTypes: {
+    children: { control: "text" },
+    index: { control: "text" },
+    rule: { control: "boolean" },
+  },
 };
 
-export const LinkExample: StoryObj = {
-  render: () => (
-    <Stack direction="row" gap={6}>
-      <Link href="#">詳しく見る</Link>
-      <Link href="#" quiet>
-        Quiet link
-      </Link>
-      <Link href="#" disabled>
-        Disabled
-      </Link>
-    </Stack>
-  ),
+export const LinkPlayground: StoryObj<typeof Link> = {
+  name: "Link",
+  render: (args) => <Link {...args} />,
+  args: {
+    children: "詳しく見る",
+    href: "#",
+    quiet: false,
+    disabled: false,
+  },
+  argTypes: {
+    children: { control: "text" },
+    quiet: { control: "boolean" },
+    disabled: { control: "boolean" },
+  },
 };

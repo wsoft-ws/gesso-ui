@@ -2,47 +2,61 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "./Button";
 import { IconButton } from "./IconButton";
 import { Icon } from "../display/Icon";
-import { Stack } from "../layout/Stack";
 
 const meta: Meta = {
   title: "Buttons",
 };
 export default meta;
 
-export const Variants: StoryObj = {
-  render: () => (
-    <Stack direction="row" gap={4}>
-      <Button variant="primary">保存</Button>
-      <Button variant="secondary">キャンセル</Button>
-      <Button variant="ghost">詳しく見る</Button>
-      <Button variant="primary" tone="danger">
-        削除
-      </Button>
-    </Stack>
-  ),
-};
-
-export const Sizes: StoryObj = {
-  render: () => (
-    <Stack direction="row" gap={4} align="center">
-      <Button size="sm">Small</Button>
-      <Button size="md">Medium</Button>
-      <Button size="lg">Large</Button>
-    </Stack>
-  ),
+export const ButtonPlayground: StoryObj<typeof Button> = {
+  name: "Button",
+  render: (args) => <Button {...args} />,
+  args: {
+    children: "保存",
+    variant: "primary",
+    size: "md",
+    tone: "default",
+    block: false,
+    disabled: false,
+  },
+  argTypes: {
+    children: { control: "text" },
+    variant: { control: "select", options: ["primary", "secondary", "ghost"] },
+    size: { control: "select", options: ["sm", "md", "lg"] },
+    tone: { control: "select", options: ["default", "danger"] },
+    block: { control: "boolean" },
+    disabled: { control: "boolean" },
+  },
 };
 
 export const WithIcons: StoryObj = {
   render: () => (
-    <Stack direction="row" gap={4} align="center">
+    <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
       <Button iconEnd={<Icon name="arrow-right" size={16} />}>Explore</Button>
       <IconButton label="閉じる">
         <Icon name="x" size={16} />
       </IconButton>
-    </Stack>
+    </div>
   ),
 };
 
-export const Disabled: StoryObj = {
-  render: () => <Button disabled>保存</Button>,
+export const IconButtonPlayground: StoryObj<typeof IconButton> = {
+  name: "IconButton",
+  render: (args) => (
+    <IconButton {...args}>
+      <Icon name="x" size={16} />
+    </IconButton>
+  ),
+  args: {
+    label: "閉じる",
+    variant: "secondary",
+    size: "md",
+    disabled: false,
+  },
+  argTypes: {
+    label: { control: "text" },
+    variant: { control: "select", options: ["primary", "secondary", "ghost"] },
+    size: { control: "select", options: ["sm", "md", "lg"] },
+    disabled: { control: "boolean" },
+  },
 };

@@ -78,3 +78,18 @@ export const Dividers: StoryObj = {
     </Stack>
   ),
 };
+
+export const DividerPlayground: StoryObj<typeof Divider> = {
+  name: "Divider",
+  render: (args) => <Divider {...args} />,
+  args: {
+    label: "",
+    strength: "default",
+    orientation: "horizontal",
+  },
+  argTypes: {
+    label: { control: "text" },
+    strength: { control: "select", options: ["default", "strong"] },
+    orientation: { control: "select", options: ["horizontal", "vertical"] },
+  },
+};

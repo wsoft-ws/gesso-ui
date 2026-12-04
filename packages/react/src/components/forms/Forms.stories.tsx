@@ -5,35 +5,115 @@ import { Select } from "./Select";
 import { Checkbox } from "./Checkbox";
 import { Radio, RadioGroup } from "./Radio";
 import { Switch } from "./Switch";
-import { Stack } from "../layout/Stack";
 
 const meta: Meta = {
   title: "Forms",
 };
 export default meta;
 
-export const TextFields: StoryObj = {
+export const InputPlayground: StoryObj<typeof Input> = {
+  name: "Input",
+  render: (args) => <Input {...args} style={{ maxWidth: 320 }} />,
+  args: {
+    label: "氏名",
+    placeholder: "山田 太郎",
+    help: "",
+    error: "",
+    size: "md",
+    required: false,
+    disabled: false,
+  },
+  argTypes: {
+    label: { control: "text" },
+    placeholder: { control: "text" },
+    help: { control: "text" },
+    error: { control: "text" },
+    size: { control: "select", options: ["sm", "md", "lg"] },
+    required: { control: "boolean" },
+    disabled: { control: "boolean" },
+  },
+};
+
+export const TextareaPlayground: StoryObj<typeof Textarea> = {
+  name: "Textarea",
+  render: (args) => <Textarea {...args} style={{ maxWidth: 320 }} />,
+  args: {
+    label: "メッセージ",
+    placeholder: "",
+    help: "任意項目です。",
+    error: "",
+    rows: 5,
+    required: false,
+  },
+  argTypes: {
+    label: { control: "text" },
+    placeholder: { control: "text" },
+    help: { control: "text" },
+    error: { control: "text" },
+    rows: { control: "number" },
+    required: { control: "boolean" },
+  },
+};
+
+export const SelectPlayground: StoryObj<typeof Select> = {
+  name: "Select",
+  render: (args) => <Select {...args} style={{ maxWidth: 320 }} />,
+  args: {
+    label: "都道府県",
+    placeholder: "選択してください",
+    options: ["東京都", "大阪府", "京都府"],
+    help: "",
+    error: "",
+    size: "md",
+    disabled: false,
+  },
+  argTypes: {
+    label: { control: "text" },
+    placeholder: { control: "text" },
+    help: { control: "text" },
+    error: { control: "text" },
+    size: { control: "select", options: ["sm", "md", "lg"] },
+    disabled: { control: "boolean" },
+  },
+};
+
+export const CheckboxPlayground: StoryObj<typeof Checkbox> = {
+  name: "Checkbox",
+  render: (args) => <Checkbox {...args} />,
+  args: {
+    label: "利用規約に同意する",
+    description: "",
+    indeterminate: false,
+    disabled: false,
+  },
+  argTypes: {
+    label: { control: "text" },
+    description: { control: "text" },
+    indeterminate: { control: "boolean" },
+    disabled: { control: "boolean" },
+  },
+};
+
+export const RadioGroupExample: StoryObj = {
   render: () => (
-    <Stack gap={5} style={{ maxWidth: 360 }}>
-      <Input label="氏名" placeholder="山田 太郎" required />
-      <Input label="メールアドレス" error="姓と名を入力してください" />
-      <Textarea label="メッセージ" help="任意項目です。" />
-      <Select label="都道府県" placeholder="選択してください" options={["東京都", "大阪府", "京都府"]} />
-    </Stack>
+    <RadioGroup legend="配送方法">
+      <Radio name="shipping" label="通常配送" defaultChecked />
+      <Radio name="shipping" label="お急ぎ便" />
+    </RadioGroup>
   ),
 };
 
-export const Choices: StoryObj = {
-  render: () => (
-    <Stack gap={5}>
-      <Checkbox label="利用規約に同意する" />
-      <Checkbox label="indeterminate" indeterminate />
-      <RadioGroup legend="配送方法">
-        <Radio name="shipping" label="通常配送" defaultChecked />
-        <Radio name="shipping" label="お急ぎ便" />
-      </RadioGroup>
-      <Switch label="通知を受け取る" />
-      <Checkbox label="disabled" disabled />
-    </Stack>
-  ),
+export const SwitchPlayground: StoryObj<typeof Switch> = {
+  name: "Switch",
+  render: (args) => <Switch {...args} />,
+  args: {
+    label: "通知を受け取る",
+    description: "",
+    disabled: false,
+  },
+  argTypes: {
+    label: { control: "text" },
+    description: { control: "text" },
+    disabled: { control: "boolean" },
+  },
 };
