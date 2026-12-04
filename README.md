@@ -72,6 +72,11 @@ document.head.appendChild(style);
 アイコン(`<Icon name="arrow-right" />`)は `lucide-react` を依存パッケージとして
 バンドルしています。追加のスクリプトタグは不要です。
 
+Inter / Noto Sans JP のフォント定義(`@font-face` + `unicode-range`)は Google Fonts の
+CSS をあらかじめ取得してパッケージに直接埋め込んでおり、`@import` は使っていません
+(往復が1回減ります)。さらに読み込みを早めたい場合は、利用側の HTML に
+`<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>` を追加してください。
+
 ## デザイン原則
 
 - **線で表現する**: 1px がコア素材。カード・入力欄・セカンダリボタン・ダイアログ・
