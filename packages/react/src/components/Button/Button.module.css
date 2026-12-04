@@ -1,0 +1,76 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gesso-spacing-xs);
+  font-family: var(--gesso-font-family-base);
+  font-weight: var(--gesso-font-weight-medium);
+  line-height: var(--gesso-line-height-normal);
+  border-radius: var(--gesso-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--gesso-color-primary);
+  outline-offset: 2px;
+}
+
+/* Variants */
+
+.primary {
+  background-color: var(--gesso-color-primary);
+  color: var(--gesso-color-text-on-primary);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--gesso-color-primary-hover);
+}
+
+.primary:active:not(:disabled) {
+  background-color: var(--gesso-color-primary-active);
+}
+
+.secondary {
+  background-color: transparent;
+  color: var(--gesso-color-primary);
+  border-color: var(--gesso-color-border);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--gesso-color-surface);
+}
+
+.danger {
+  background-color: var(--gesso-color-danger);
+  color: var(--gesso-color-text-on-primary);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: var(--gesso-color-danger-hover);
+}
+
+/* Sizes */
+
+.sizeSm {
+  font-size: var(--gesso-font-size-sm);
+  padding: var(--gesso-spacing-xs) var(--gesso-spacing-sm);
+}
+
+.sizeMd {
+  font-size: var(--gesso-font-size-md);
+  padding: var(--gesso-spacing-sm) var(--gesso-spacing-md);
+}
+
+.sizeLg {
+  font-size: var(--gesso-font-size-lg);
+  padding: var(--gesso-spacing-md) var(--gesso-spacing-lg);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  background-color: var(--gesso-color-disabled-background);
+  color: var(--gesso-color-disabled-text);
+  border-color: transparent;
+}
