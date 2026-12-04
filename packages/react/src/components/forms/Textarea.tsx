@@ -12,26 +12,26 @@ export interface TextareaProps extends Omit<TextFieldProps, "children">, Pick<Ar
 /** Multi-line text field. */
 export function Textarea({ label, help, error, isInvalid, isRequired, className, placeholder, rows = 5, maxLength, minLength, ...rest }: TextareaProps) {
   return (
-    <TextField className="g-field" isInvalid={isInvalid || Boolean(error)} isRequired={isRequired} {...rest}>
+    <TextField className="v-field" isInvalid={isInvalid || Boolean(error)} isRequired={isRequired} {...rest}>
       {label && (
-        <Label className="g-label">
+        <Label className="v-label">
           {label}
           {isRequired && (
-            <span className="g-label__req" aria-hidden="true">
+            <span className="v-label__req" aria-hidden="true">
               *
             </span>
           )}
         </Label>
       )}
       <AriaTextArea
-        className={cx("g-input", "g-input--textarea", typeof className === "string" ? className : undefined)}
+        className={cx("v-input", "v-input--textarea", typeof className === "string" ? className : undefined)}
         placeholder={placeholder}
         rows={rows}
         maxLength={maxLength}
         minLength={minLength}
       />
-      {help && !error && <Text slot="description" className="g-help">{help}</Text>}
-      <FieldError className="g-help g-help--error">{error}</FieldError>
+      {help && !error && <Text slot="description" className="v-help">{help}</Text>}
+      <FieldError className="v-help v-help--error">{error}</FieldError>
     </TextField>
   );
 }

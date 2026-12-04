@@ -13,8 +13,8 @@ export interface CaptionProps extends HTMLAttributes<HTMLElement> {
 /** Museum wall-label style: small, uppercase, wide-tracked, optional index number and leading rule. */
 export function Caption({ index, rule = false, as: Tag = "span", className, children, ...rest }: CaptionProps) {
   return (
-    <Tag className={cx("g-caption", rule && "g-caption--rule", className)} {...rest}>
-      {index != null && <span className="g-caption__index">{index}</span>}
+    <Tag className={cx("v-caption", rule && "v-caption--rule", className)} {...rest}>
+      {index != null && <span className="v-caption__index">{index}</span>}
       <span>{children}</span>
     </Tag>
   );

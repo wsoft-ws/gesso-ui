@@ -32,7 +32,7 @@ export function Stack({
     ...style,
   } as CSSProperties;
   return (
-    <Tag className={cx("g-stack", direction === "row" && "g-stack--row", className)} style={stackStyle} {...rest}>
+    <Tag className={cx("v-stack", direction === "row" && "v-stack--row", className)} style={stackStyle} {...rest}>
       {children}
     </Tag>
   );

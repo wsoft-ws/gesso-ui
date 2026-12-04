@@ -36,22 +36,22 @@ export function Card({
   const extra = Tag === "button" ? { type: "button", style: { textAlign: "left", font: "inherit", width: "100%" } as CSSProperties } : {};
   return (
     <Tag
-      className={cx("g-card", variant !== "line" && `g-card--${variant}`, interactive && "g-card--interactive", className)}
+      className={cx("v-card", variant !== "line" && `v-card--${variant}`, interactive && "v-card--interactive", className)}
       href={href}
       onClick={onClick}
       aria-disabled={disabled || undefined}
       {...extra}
       {...rest}
     >
-      {media && <div className="g-card__media">{media}</div>}
+      {media && <div className="v-card__media">{media}</div>}
       {(caption || title || children) && (
-        <div className="g-card__body">
-          {caption && <span className="g-caption">{caption}</span>}
-          {title && <h3 className="g-card__title">{title}</h3>}
-          {children && <div className="g-text g-text--small g-text--muted">{children}</div>}
+        <div className="v-card__body">
+          {caption && <span className="v-caption">{caption}</span>}
+          {title && <h3 className="v-card__title">{title}</h3>}
+          {children && <div className="v-text v-text--small v-text--muted">{children}</div>}
         </div>
       )}
-      {footer && <div className="g-card__footer">{footer}</div>}
+      {footer && <div className="v-card__footer">{footer}</div>}
     </Tag>
   );
 }

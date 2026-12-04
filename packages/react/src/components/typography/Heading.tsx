@@ -17,7 +17,7 @@ export function Heading({ level = 2, size, as, className, children, ...rest }: H
   const Tag = as ?? (`h${Math.min(Math.max(level, 1), 6)}` as ElementType);
   const resolvedSize = size ?? String(level);
   return (
-    <Tag className={cx("g-heading", `g-heading--${resolvedSize}`, className)} {...rest}>
+    <Tag className={cx("v-heading", `v-heading--${resolvedSize}`, className)} {...rest}>
       {children}
     </Tag>
   );

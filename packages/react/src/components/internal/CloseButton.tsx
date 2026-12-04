@@ -12,10 +12,10 @@ export function CloseButton({ label = "閉じる", size = "md", className, ...re
   return (
     <AriaButton
       aria-label={label}
-      className={cx("g-close", size === "sm" && "g-close--sm", typeof className === "string" ? className : undefined)}
+      className={cx("v-close", size === "sm" && "v-close--sm", typeof className === "string" ? className : undefined)}
       {...rest}
     >
-      <span className="g-x" />
+      <span className="v-x" />
     </AriaButton>
   );
 }

@@ -12,13 +12,13 @@ export interface CheckboxProps extends CheckboxFieldProps {
 /** Checkbox: 1px square, check drawn as a 2px line. */
 export function Checkbox({ label, description, className, ...rest }: CheckboxProps) {
   return (
-    <CheckboxField className="g-check-field" {...rest}>
-      <CheckboxButton className={cx("g-check", className)}>
-        <span className="g-check__box" aria-hidden="true" />
+    <CheckboxField className="v-check-field" {...rest}>
+      <CheckboxButton className={cx("v-check", className)}>
+        <span className="v-check__box" aria-hidden="true" />
         {label}
       </CheckboxButton>
       {description && (
-        <Text slot="description" className="g-check__desc">
+        <Text slot="description" className="v-check__desc">
           {description}
         </Text>
       )}

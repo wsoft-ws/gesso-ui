@@ -19,9 +19,9 @@ export function IconButton({ label, variant = "secondary", size = "md", classNam
     <AriaButton
       aria-label={label}
       className={cx(
-        "g-btn g-btn--icon",
-        `g-btn--${variant}`,
-        size !== "md" && `g-btn--${size}`,
+        "v-btn v-btn--icon",
+        `v-btn--${variant}`,
+        size !== "md" && `v-btn--${size}`,
         typeof className === "string" ? className : undefined,
       )}
       {...rest}

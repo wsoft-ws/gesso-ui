@@ -1,12 +1,12 @@
 {
-  "name": "gesso-ui",
+  "name": "varnish-ui",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "pnpm -r --filter=./packages/* run build",
-    "dev": "pnpm --filter @gesso-ui/react run storybook",
-    "storybook": "pnpm --filter @gesso-ui/react run storybook",
-    "build-storybook": "pnpm --filter @gesso-ui/react run build-storybook",
+    "dev": "pnpm --filter @varnish-ui/react run storybook",
+    "storybook": "pnpm --filter @varnish-ui/react run storybook",
+    "build-storybook": "pnpm --filter @varnish-ui/react run build-storybook",
     "typecheck": "pnpm -r run typecheck",
     "clean": "pnpm -r run clean"
   },

@@ -26,10 +26,10 @@ export function Text({
   return (
     <Tag
       className={cx(
-        "g-text",
-        size !== "body" && `g-text--${size}`,
-        tone !== "default" && `g-text--${tone}`,
-        measure && "g-text--measure",
+        "v-text",
+        size !== "body" && `v-text--${size}`,
+        tone !== "default" && `v-text--${tone}`,
+        measure && "v-text--measure",
         className,
       )}
       {...rest}

@@ -1,7 +1,7 @@
 {
-  "name": "@gesso-ui/theme",
+  "name": "@varnish-ui/theme",
   "version": "0.0.1",
-  "description": "Gesso UI semantic theme built on top of @gesso-ui/foundation tokens",
+  "description": "Varnish UI semantic theme built on top of @varnish-ui/foundation tokens",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -23,7 +23,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@gesso-ui/foundation": "workspace:*"
+    "@varnish-ui/foundation": "workspace:*"
   },
   "devDependencies": {
     "tsup": "^9.0.0",

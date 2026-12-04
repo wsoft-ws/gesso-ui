@@ -23,7 +23,7 @@ export function Icon({ name, size = 20, strokeWidth = 1.5, label, className, ...
   const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
   return (
     <LucideIcon
-      className={cx("g-icon", className)}
+      className={cx("v-icon", className)}
       size={size}
       strokeWidth={strokeWidth}
       strokeLinecap="square"

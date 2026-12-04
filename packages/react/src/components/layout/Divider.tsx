@@ -9,11 +9,11 @@ export interface DividerProps extends HTMLAttributes<HTMLElement> {
   label?: ReactNode;
 }
 
-/** 1px rule. The primary way Gesso-UI separates content (lines, not fills). */
+/** 1px rule. The primary way Varnish-UI separates content (lines, not fills). */
 export function Divider({ strength = "default", orientation = "horizontal", label, className, ...rest }: DividerProps) {
   if (label) {
     return (
-      <div role="separator" className={cx("g-divider g-divider--labeled", className)} {...rest}>
+      <div role="separator" className={cx("v-divider v-divider--labeled", className)} {...rest}>
         {label}
       </div>
     );
@@ -22,9 +22,9 @@ export function Divider({ strength = "default", orientation = "horizontal", labe
     <hr
       aria-orientation={orientation}
       className={cx(
-        "g-divider",
-        strength === "strong" && "g-divider--strong",
-        orientation === "vertical" && "g-divider--vertical",
+        "v-divider",
+        strength === "strong" && "v-divider--strong",
+        orientation === "vertical" && "v-divider--vertical",
         className,
       )}
       {...rest}

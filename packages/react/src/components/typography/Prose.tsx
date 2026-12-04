@@ -9,7 +9,7 @@ export interface ProseProps extends HTMLAttributes<HTMLElement> {
 /** Long-form wrapper: 40em measure, 1.5em paragraph gap, extra space before sub-headings. */
 export function Prose({ as: Tag = "div", className, children, ...rest }: ProseProps) {
   return (
-    <Tag className={cx("g-prose", className)} {...rest}>
+    <Tag className={cx("v-prose", className)} {...rest}>
       {children}
     </Tag>
   );

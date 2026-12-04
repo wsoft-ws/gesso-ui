@@ -12,13 +12,13 @@ export interface RadioProps extends RadioFieldProps {
 /** Radio: 1px circle with a 10px center dot when selected. Must be used inside a RadioGroup. */
 export function Radio({ label, description, className, ...rest }: RadioProps) {
   return (
-    <RadioField className="g-check-field" {...rest}>
-      <RadioButton className={cx("g-check", className)}>
-        <span className="g-check__box g-check__box--radio" aria-hidden="true" />
+    <RadioField className="v-check-field" {...rest}>
+      <RadioButton className={cx("v-check", className)}>
+        <span className="v-check__box v-check__box--radio" aria-hidden="true" />
         {label}
       </RadioButton>
       {description && (
-        <Text slot="description" className="g-check__desc">
+        <Text slot="description" className="v-check__desc">
           {description}
         </Text>
       )}
@@ -36,16 +36,16 @@ export function RadioGroup({ legend, direction = "column", className, children, 
   return (
     <AriaRadioGroup
       orientation={direction === "row" ? "horizontal" : "vertical"}
-      className={cx("g-radio-group", typeof className === "string" ? className : undefined)}
+      className={cx("v-radio-group", typeof className === "string" ? className : undefined)}
       {...rest}
     >
       {legend && (
-        <Label className="g-label" style={{ marginBottom: "var(--space-3)" }}>
+        <Label className="v-label" style={{ marginBottom: "var(--space-3)" }}>
           {legend}
         </Label>
       )}
       <div
-        className={cx("g-stack", direction === "row" && "g-stack--row")}
+        className={cx("v-stack", direction === "row" && "v-stack--row")}
         style={{ "--_gap": direction === "row" ? "var(--space-6)" : "var(--space-3)" } as CSSProperties}
       >
         {children}

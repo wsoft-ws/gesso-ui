@@ -1,4 +1,4 @@
-import type { Radius } from "@gesso-ui/foundation";
+import type { Radius } from "@varnish-ui/foundation";
 import type { SemanticColor } from "./semanticColor";
 import type { Theme } from "./theme";
 

@@ -52,7 +52,7 @@ export function Grid({
     ...style,
   } as CSSProperties;
   return (
-    <Tag className={cx("g-grid", stackBelow === "md" && "g-grid--stack-md", className)} style={gridStyle} {...rest}>
+    <Tag className={cx("v-grid", stackBelow === "md" && "v-grid--stack-md", className)} style={gridStyle} {...rest}>
       {children}
     </Tag>
   );

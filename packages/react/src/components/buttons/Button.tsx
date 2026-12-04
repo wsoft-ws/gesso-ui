@@ -38,18 +38,18 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classNames = cx(
-    "g-btn",
-    `g-btn--${variant}`,
-    size !== "md" && `g-btn--${size}`,
-    tone === "danger" && "g-btn--danger",
-    block && "g-btn--block",
+    "v-btn",
+    `v-btn--${variant}`,
+    size !== "md" && `v-btn--${size}`,
+    tone === "danger" && "v-btn--danger",
+    block && "v-btn--block",
     typeof className === "string" ? className : undefined,
   );
   const inner = (
     <>
-      {iconStart && <span className="g-btn__icon">{iconStart}</span>}
+      {iconStart && <span className="v-btn__icon">{iconStart}</span>}
       {children != null && <span>{children}</span>}
-      {iconEnd && <span className="g-btn__icon g-btn__icon--end">{iconEnd}</span>}
+      {iconEnd && <span className="v-btn__icon v-btn__icon--end">{iconEnd}</span>}
     </>
   );
   if (href) {

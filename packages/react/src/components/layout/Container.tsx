@@ -13,7 +13,7 @@ export interface ContainerProps extends HTMLAttributes<HTMLElement> {
 /** Centered page column with responsive side margins (--page-margin). */
 export function Container({ size = "default", as: Tag = "div", className, children, ...rest }: ContainerProps) {
   return (
-    <Tag className={cx("g-container", size !== "default" && `g-container--${size}`, className)} {...rest}>
+    <Tag className={cx("v-container", size !== "default" && `v-container--${size}`, className)} {...rest}>
       {children}
     </Tag>
   );

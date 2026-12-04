@@ -16,19 +16,19 @@ export interface InputProps
 /** Text input with optional label, help and error text. */
 export function Input({ label, help, error, size = "md", isInvalid, isRequired, className, placeholder, type, autoComplete, maxLength, minLength, pattern, inputMode, ...rest }: InputProps) {
   return (
-    <TextField className="g-field" isInvalid={isInvalid || Boolean(error)} isRequired={isRequired} {...rest}>
+    <TextField className="v-field" isInvalid={isInvalid || Boolean(error)} isRequired={isRequired} {...rest}>
       {label && (
-        <Label className="g-label">
+        <Label className="v-label">
           {label}
           {isRequired && (
-            <span className="g-label__req" aria-hidden="true">
+            <span className="v-label__req" aria-hidden="true">
               *
             </span>
           )}
         </Label>
       )}
       <AriaInput
-        className={cx("g-input", size !== "md" && `g-input--${size}`, typeof className === "string" ? className : undefined)}
+        className={cx("v-input", size !== "md" && `v-input--${size}`, typeof className === "string" ? className : undefined)}
         placeholder={placeholder}
         type={type}
         autoComplete={autoComplete}
@@ -37,8 +37,8 @@ export function Input({ label, help, error, size = "md", isInvalid, isRequired, 
         pattern={pattern}
         inputMode={inputMode}
       />
-      {help && !error && <Text slot="description" className="g-help">{help}</Text>}
-      <FieldError className="g-help g-help--error">{error}</FieldError>
+      {help && !error && <Text slot="description" className="v-help">{help}</Text>}
+      <FieldError className="v-help v-help--error">{error}</FieldError>
     </TextField>
   );
 }

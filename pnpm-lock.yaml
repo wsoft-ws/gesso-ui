@@ -181,10 +181,10 @@ importers:
 
   packages/react:
     dependencies:
-      '@gesso-ui/foundation':
+      '@varnish-ui/foundation':
         specifier: workspace:*
         version: link:../foundation
-      '@gesso-ui/theme':
+      '@varnish-ui/theme':
         specifier: workspace:*
         version: link:../theme
       lucide-react:
@@ -233,7 +233,7 @@ importers:
 
   packages/theme:
     dependencies:
-      '@gesso-ui/foundation':
+      '@varnish-ui/foundation':
         specifier: workspace:*
         version: link:../foundation
     devDependencies:

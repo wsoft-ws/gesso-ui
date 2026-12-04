@@ -12,13 +12,13 @@ export interface SwitchProps extends SwitchFieldProps {
 /** On/off toggle with immediate effect. Outline track, solid knob when on. */
 export function Switch({ label, description, className, ...rest }: SwitchProps) {
   return (
-    <SwitchField className="g-check-field" {...rest}>
-      <SwitchButton className={cx("g-check", className)}>
-        <span className="g-switch__track" aria-hidden="true" />
+    <SwitchField className="v-check-field" {...rest}>
+      <SwitchButton className={cx("v-check", className)}>
+        <span className="v-switch__track" aria-hidden="true" />
         {label}
       </SwitchButton>
       {description && (
-        <Text slot="description" className="g-check__desc">
+        <Text slot="description" className="v-check__desc">
           {description}
         </Text>
       )}

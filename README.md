@@ -1,20 +1,21 @@
-# gesso-ui
+# varnish-ui
 
-WSOFT の React デザインシステム。コンセプトは「美術館(美術館)」。Gesso はキャンバスに
-下塗りする白い地塗り — UI は白い壁とフレームであり、各サービスのコンテンツが展示される
-作品です。線で表現し(面ではなく)、モノクロームで静かに、どんなコンテンツも受け入れる
+WSOFT の React デザインシステム。コンセプトは「美術館」。ニス(varnish)は完成した
+絵画の最後に塗られる透明な保護層 — UI はそのニスのように、各サービスのコンテンツ
+という「作品」の上に透明に重なり、保護し、統一感を与えますが、それ自体は目立ちません。
+線で表現し(面ではなく)、モノクロームで静かに、どんなコンテンツも受け入れる
 (受け入れていくぞの心持ち)土台を目指しています。
 
 ## パッケージ
 
-- `@gesso-ui/foundation` — 生のデザイントークン(TS定数・型): カラープリミティブ(gray /
+- `@varnish-ui/foundation` — 生のデザイントークン(TS定数・型): カラープリミティブ(gray /
   red / orange / green / blue / indigo の13段階 OKLCH スケール)、4px基準のスペーシング、
   角丸(`none` / `round` のみ — 面ではなく線で表現するため)、タイポグラフィスケール、
   線幅・フォーカスリング、モーション(duration / easing / z-index)
-- `@gesso-ui/theme` — foundation を元にしたセマンティックなテーマ。`lightTheme` /
+- `@varnish-ui/theme` — foundation を元にしたセマンティックなテーマ。`lightTheme` /
   `darkSemanticColor` と、CSS変数(`--bg-canvas` `--fg-1` `--line-2` 等、プレフィックスなし)
   への変換ユーティリティ(`themeToCssText` / `themeToFullCssText`)
-- `@gesso-ui/react` — React コンポーネント。グローバルな `.g-*` クラス(プレーンな HTML
+- `@varnish-ui/react` — React コンポーネント。グローバルな `.v-*` クラス(プレーンな HTML
   からも再利用可能)+ 素の CSS(CSS Modules ではない)。インタラクティブなコンポーネント
   (Button / IconButton / Link / Checkbox / Radio・RadioGroup / Switch / Select /
   Input / Textarea / Tabs / Dialog / Tooltip / Tag)は
@@ -35,7 +36,7 @@ pnpm install
 ```sh
 pnpm build            # 全パッケージをビルド
 pnpm typecheck         # 全パッケージの型チェック
-pnpm storybook         # @gesso-ui/react の Storybook を起動 (http://localhost:6006)
+pnpm storybook         # @varnish-ui/react の Storybook を起動 (http://localhost:6006)
 pnpm build-storybook   # Storybook の静的ビルド
 ```
 
@@ -46,20 +47,20 @@ packages/
   foundation/   # カラープリミティブ・スペーシング・角丸・タイポグラフィ・線・モーションの定数と型
   theme/        # foundation を使ったセマンティックテーマ(light/dark) + CSS変数生成
   react/        # React コンポーネント + グローバルCSS + Storybook
-    src/styles/   # fonts.css, reboot.css(要素デフォルト), components.css(.g-* クラス)
+    src/styles/   # fonts.css, reboot.css(要素デフォルト), components.css(.v-* クラス)
     src/components/<layout|typography|buttons|display|forms|navigation|overlay>/
 ```
 
 ## テーマの使い方
 
 コンポーネントの CSS はすべて `var(--bg-canvas)` `var(--fg-1)` のようなセマンティックな
-CSS カスタムプロパティだけを参照します。`@gesso-ui/react` を使うアプリは、起動時に一度
-`@gesso-ui/theme` でテーマの CSS 変数を注入する必要があります(Storybook では
+CSS カスタムプロパティだけを参照します。`@varnish-ui/react` を使うアプリは、起動時に一度
+`@varnish-ui/theme` でテーマの CSS 変数を注入する必要があります(Storybook では
 `.storybook/preview.tsx` がこれを行っています):
 
 ```tsx
-import { lightTheme, darkSemanticColor, themeToFullCssText } from "@gesso-ui/theme";
-import "@gesso-ui/react/styles.css";
+import { lightTheme, darkSemanticColor, themeToFullCssText } from "@varnish-ui/theme";
+import "@varnish-ui/react/styles.css";
 
 const style = document.createElement("style");
 style.textContent = themeToFullCssText(lightTheme, darkSemanticColor);

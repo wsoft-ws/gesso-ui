@@ -1,5 +1,5 @@
 import type { Preview, Decorator } from "@storybook/react";
-import { darkSemanticColor, lightTheme, themeToFullCssText } from "@gesso-ui/theme";
+import { darkSemanticColor, lightTheme, themeToFullCssText } from "@varnish-ui/theme";
 import "../src/styles/index.css";
 
 /**

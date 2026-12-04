@@ -24,18 +24,18 @@ export function Dialog({ open = false, onClose, title, footer, width = 560, cont
     <ModalOverlay
       isOpen={open}
       onOpenChange={(isOpen) => !isOpen && onClose?.()}
-      className={cx("g-dialog-backdrop", contained && "g-dialog-backdrop--contained")}
+      className={cx("v-dialog-backdrop", contained && "v-dialog-backdrop--contained")}
     >
-      <Modal className={cx("g-dialog", className)} style={dialogStyle}>
-        <AriaDialog className="g-dialog__section" aria-label={typeof title === "string" ? title : undefined}>
+      <Modal className={cx("v-dialog", className)} style={dialogStyle}>
+        <AriaDialog className="v-dialog__section" aria-label={typeof title === "string" ? title : undefined}>
           {(title || onClose) && (
-            <div className="g-dialog__head">
-              {title && <h2 className="g-dialog__title">{title}</h2>}
+            <div className="v-dialog__head">
+              {title && <h2 className="v-dialog__title">{title}</h2>}
               {onClose && <CloseButton onPress={onClose} />}
             </div>
           )}
-          <div className="g-dialog__body">{children}</div>
-          {footer && <div className="g-dialog__foot">{footer}</div>}
+          <div className="v-dialog__body">{children}</div>
+          {footer && <div className="v-dialog__foot">{footer}</div>}
         </AriaDialog>
       </Modal>
     </ModalOverlay>

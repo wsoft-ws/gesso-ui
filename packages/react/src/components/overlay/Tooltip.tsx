@@ -16,7 +16,7 @@ export function Tooltip({ content, placement = "top", open, children }: TooltipP
     // (passing isOpen=false would fully disable the natural hover trigger).
     <TooltipTrigger isOpen={open || undefined} delay={300}>
       {children}
-      <AriaTooltip className="g-tooltip__bubble" placement={placement}>
+      <AriaTooltip className="v-tooltip__bubble" placement={placement}>
         {content}
       </AriaTooltip>
     </TooltipTrigger>

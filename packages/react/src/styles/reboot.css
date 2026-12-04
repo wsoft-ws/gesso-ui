@@ -1,4 +1,4 @@
-/* Gesso-UI Reboot */
+/* Varnish-UI Reboot */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:var(--font-sans);font-size:var(--fs-body);font-weight:var(--fw-bold);line-height:var(--lh-body);letter-spacing:var(--ls-body);color:var(--fg-1);background-color:var(--bg-canvas);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;word-break:normal;overflow-wrap:anywhere;line-break:strict}

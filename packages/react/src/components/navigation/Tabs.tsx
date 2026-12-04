@@ -27,15 +27,15 @@ export function Tabs({ items = [], value, defaultValue, onChange, children, clas
       onSelectionChange={onSelectionChange}
       className={className}
     >
-      <TabList items={items} className="g-tabs">
+      <TabList items={items} className="v-tabs">
         {(item) => (
-          <Tab id={item.value} isDisabled={item.disabled} className="g-tab">
+          <Tab id={item.value} isDisabled={item.disabled} className="v-tab">
             {item.label}
           </Tab>
         )}
       </TabList>
       {items.map((item) => (
-        <TabPanel key={item.value} id={item.value} className="g-tabs__panel">
+        <TabPanel key={item.value} id={item.value} className="v-tabs__panel">
           {item.content ?? children}
         </TabPanel>
       ))}

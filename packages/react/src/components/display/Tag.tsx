@@ -16,7 +16,7 @@ export interface TagProps {
 
 /** Keyword / filter chip. Toggleable (selected) or removable (onRemove). */
 export function Tag({ selected, onSelectedChange, onRemove, size = "md", disabled = false, className, children }: TagProps) {
-  const classNames = cx("g-tag", size === "sm" && "g-tag--sm", className);
+  const classNames = cx("v-tag", size === "sm" && "v-tag--sm", className);
   if (selected !== undefined || onSelectedChange) {
     return (
       <ToggleButton className={classNames} isSelected={selected} isDisabled={disabled} onChange={onSelectedChange}>

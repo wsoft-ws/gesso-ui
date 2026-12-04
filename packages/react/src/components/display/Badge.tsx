@@ -13,7 +13,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 /** Static status label: outlined, uppercase micro type. */
 export function Badge({ tone = "default", solid = false, className, children, ...rest }: BadgeProps) {
   return (
-    <span className={cx("g-badge", tone !== "default" && `g-badge--${tone}`, solid && "g-badge--solid", className)} {...rest}>
+    <span className={cx("v-badge", tone !== "default" && `v-badge--${tone}`, solid && "v-badge--solid", className)} {...rest}>
       {children}
     </span>
   );

@@ -15,12 +15,12 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
 /** Transient notification: 1px black frame, tone shown by an 8px dot. */
 export function Toast({ tone = "default", title, children, action, onClose, className, ...rest }: ToastProps) {
   return (
-    <div role={tone === "danger" ? "alert" : "status"} className={cx("g-toast", tone !== "default" && `g-toast--${tone}`, className)} {...rest}>
-      <span className="g-toast__mark" aria-hidden="true" />
-      <div className="g-toast__content">
-        {title && <span className="g-toast__title">{title}</span>}
-        {children && <span className="g-toast__body">{children}</span>}
-        {action && <span className="g-toast__action">{action}</span>}
+    <div role={tone === "danger" ? "alert" : "status"} className={cx("v-toast", tone !== "default" && `v-toast--${tone}`, className)} {...rest}>
+      <span className="v-toast__mark" aria-hidden="true" />
+      <div className="v-toast__content">
+        {title && <span className="v-toast__title">{title}</span>}
+        {children && <span className="v-toast__body">{children}</span>}
+        {action && <span className="v-toast__action">{action}</span>}
       </div>
       {onClose && <CloseButton size="sm" onClick={onClose} />}
     </div>
@@ -30,7 +30,7 @@ export function Toast({ tone = "default", title, children, action, onClose, clas
 /** Fixed bottom-right stack for toasts. */
 export function ToastRegion({ children }: { children?: ReactNode }) {
   return (
-    <div className="g-toast-region" aria-live="polite">
+    <div className="v-toast-region" aria-live="polite">
       {children}
     </div>
   );

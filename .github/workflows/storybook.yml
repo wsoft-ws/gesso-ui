@@ -31,11 +31,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # @gesso-ui/react resolves @gesso-ui/foundation and @gesso-ui/theme
+      # @varnish-ui/react resolves @varnish-ui/foundation and @varnish-ui/theme
       # through their built dist/ output, so those must be built first.
-      - run: pnpm --filter @gesso-ui/foundation --filter @gesso-ui/theme run build
+      - run: pnpm --filter @varnish-ui/foundation --filter @varnish-ui/theme run build
 
-      - run: pnpm --filter @gesso-ui/react run build-storybook
+      - run: pnpm --filter @varnish-ui/react run build-storybook
 
       - uses: actions/upload-pages-artifact@v3
         with:

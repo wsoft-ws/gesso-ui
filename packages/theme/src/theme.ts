@@ -1,4 +1,4 @@
-import { layout, lines, motion, radius, spacing, typography } from "@gesso-ui/foundation";
+import { layout, lines, motion, radius, spacing, typography } from "@varnish-ui/foundation";
 import { darkSemanticColor, lightSemanticColor } from "./semanticColor";
 
 export const lightTheme = {

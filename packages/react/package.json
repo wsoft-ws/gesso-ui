@@ -1,16 +1,16 @@
 {
-  "name": "@gesso-ui/react",
+  "name": "@varnish-ui/react",
   "version": "0.0.1",
-  "description": "Gesso UI React components",
+  "description": "Varnish UI React components",
   "type": "module",
-  "main": "./dist/gesso-ui-react.cjs",
-  "module": "./dist/gesso-ui-react.js",
+  "main": "./dist/varnish-ui-react.cjs",
+  "module": "./dist/varnish-ui-react.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/gesso-ui-react.js",
-      "require": "./dist/gesso-ui-react.cjs"
+      "import": "./dist/varnish-ui-react.js",
+      "require": "./dist/varnish-ui-react.cjs"
     },
     "./styles.css": "./dist/style.css"
   },
@@ -30,8 +30,8 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
-    "@gesso-ui/foundation": "workspace:*",
-    "@gesso-ui/theme": "workspace:*",
+    "@varnish-ui/foundation": "workspace:*",
+    "@varnish-ui/theme": "workspace:*",
     "lucide-react": "^1.87.0",
     "react-aria-components": "^1.23.0"
   },

@@ -1,4 +1,4 @@
-import { brandMark, colorPrimitives } from "@gesso-ui/foundation";
+import { brandMark, colorPrimitives } from "@varnish-ui/foundation";
 
 const { white, black, gray, red, orange, green, indigo } = colorPrimitives;
 

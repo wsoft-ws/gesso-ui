@@ -14,12 +14,12 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(import.meta.dirname, "src/index.ts"),
-      name: "GessoUiReact",
-      fileName: (format) => (format === "cjs" ? "gesso-ui-react.cjs" : "gesso-ui-react.js"),
+      name: "VarnishUiReact",
+      fileName: (format) => (format === "cjs" ? "varnish-ui-react.cjs" : "varnish-ui-react.js"),
       formats: ["es", "cjs"],
     },
     rollupOptions: {
-      external: ["react", "react-dom", "react/jsx-runtime", "@gesso-ui/foundation", "@gesso-ui/theme"],
+      external: ["react", "react-dom", "react/jsx-runtime", "@varnish-ui/foundation", "@varnish-ui/theme"],
       output: {
         assetFileNames: "style.css",
       },

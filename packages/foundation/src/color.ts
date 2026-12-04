@@ -3,7 +3,7 @@
  * (420 = 3:1 on white, 536 = 4.5:1 on white AND black, 600 = 3:1 on black).
  * red/orange/green/blue are 13-step OKLCH scales from the CUD v4 recommended
  * hues; indigo is a 13-step scale derived from the WSOFT brand mark.
- * Semantic mapping (light/dark) belongs to @gesso-ui/theme.
+ * Semantic mapping (light/dark) belongs to @varnish-ui/theme.
  */
 export const colorPrimitives = {
   white: "#FFFFFF",
