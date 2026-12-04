@@ -1,9 +1,7 @@
+/** Lines, not surfaces: square corners everywhere except intrinsically round controls. */
 export const radius = {
-  none: "0px",
-  sm: "4px",
-  md: "8px",
-  lg: "16px",
-  full: "9999px",
+  none: "0",
+  round: "999px",
 } as const;
 
 export type Radius = typeof radius;

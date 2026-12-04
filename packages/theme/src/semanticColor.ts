@@ -1,25 +1,99 @@
-import { colorPrimitives } from "@gesso-ui/foundation";
+import { brandMark, colorPrimitives } from "@gesso-ui/foundation";
+
+const { white, black, gray, red, orange, green, indigo } = colorPrimitives;
 
 /**
- * Semantic color tokens. Components should reference these names
- * (e.g. "primary", "textPrimary") rather than raw palette steps
- * (e.g. "blue.600"), so the mapping can change without touching components.
+ * Semantic color tokens, light theme (standard). Components should reference
+ * these names rather than raw palette steps. Based on the Digital Agency
+ * Design System (DADS) color accessibility guidance and JIS X 8341-3:2016 /
+ * WCAG 2.2 AA: text ≥ 4.5:1 at every size, non-text (control borders, focus
+ * ring) ≥ 3:1. Disabled UI and placeholders are the only exempt elements.
  */
 export const lightSemanticColor = {
-  background: colorPrimitives.white,
-  surface: colorPrimitives.gray[50],
-  border: colorPrimitives.gray[200],
-  textPrimary: colorPrimitives.gray[900],
-  textSecondary: colorPrimitives.gray[600],
-  textOnPrimary: colorPrimitives.white,
-  primary: colorPrimitives.blue[600],
-  primaryHover: colorPrimitives.blue[700],
-  primaryActive: colorPrimitives.blue[800],
-  danger: colorPrimitives.red[600],
-  dangerHover: colorPrimitives.red[700],
-  success: colorPrimitives.green[600],
-  disabledBackground: colorPrimitives.gray[200],
-  disabledText: colorPrimitives.gray[400],
+  bgCanvas: white,
+  bgSubtle: gray[50],
+  bgHover: gray[50],
+  bgPressed: gray[100],
+  bgInverse: black,
+  bgBackdrop: "rgba(255,255,255,.88)",
+  fg1: black, // 21:1
+  fg2: gray[700], // 10.86:1
+  fg3: gray[600], // 6.69:1
+  fgDisabled: gray[400], // exempt
+  fgInverse: white,
+  line1: black, // 21:1
+  line2: gray[536], // 4.54:1 — control borders, ≥3:1
+  line3: gray[200], // decorative separators only
+  lineDisabled: gray[300],
+  focusRing: black,
+  brandMark1: brandMark[1], // 6.09:1 on white
+  brandMark2: brandMark[2], // 3.18:1 on white
+  brand: indigo[700],
+  danger: red[700], // 5.98:1
+  success: green[700], // 5.23:1
+  warning: orange[700], // 5.60:1
+  info: indigo[700], // 6.09:1
+  btnPrimaryBg: black,
+  btnPrimaryFg: white,
+  btnPrimaryBgHover: gray[800],
+  btnPrimaryBgActive: gray[700],
+  btnDangerBg: red[700],
+  btnDangerFg: white,
+  btnDangerBgHover: red[800],
+  btnDangerBgActive: red[900],
+  surfacePage: white,
+  surfaceCard: white,
+  textBody: black,
+  textMuted: gray[700],
+  textCaption: gray[600],
+  textLink: black,
+  borderDefault: gray[536],
+  borderStrong: black,
+  borderHairline: gray[200],
+} as const;
+
+/** Semantic color tokens, dark theme (`[data-theme="dark"]`). Same shape as light. */
+export const darkSemanticColor = {
+  bgCanvas: black,
+  bgSubtle: gray[900],
+  bgHover: gray[900],
+  bgPressed: gray[800],
+  bgInverse: white,
+  bgBackdrop: "rgba(0,0,0,.82)",
+  fg1: white, // 21:1
+  fg2: gray[300], // 12.04:1
+  fg3: gray[400], // 8.33:1
+  fgDisabled: gray[600], // exempt
+  fgInverse: black,
+  line1: white,
+  line2: gray[536], // 4.62:1
+  line3: gray[800], // decorative
+  lineDisabled: gray[700],
+  focusRing: white,
+  brandMark1: brandMark[1], // 3.45:1 on black
+  brandMark2: brandMark[2], // 6.60:1 on black
+  brand: indigo[500],
+  danger: red[500], // 6.15:1
+  success: green[500], // 7.18:1
+  warning: orange[500], // 6.62:1
+  info: indigo[500], // 6.49:1
+  btnPrimaryBg: white,
+  btnPrimaryFg: black,
+  btnPrimaryBgHover: gray[200],
+  btnPrimaryBgActive: gray[300],
+  btnDangerBg: red[500],
+  btnDangerFg: black,
+  btnDangerBgHover: red[400],
+  btnDangerBgActive: red[300],
+  surfacePage: black,
+  surfaceCard: black,
+  textBody: white,
+  textMuted: gray[300],
+  textCaption: gray[400],
+  textLink: white,
+  borderDefault: gray[536],
+  borderStrong: white,
+  borderHairline: gray[800],
 } as const;
 
 export type SemanticColor = typeof lightSemanticColor;

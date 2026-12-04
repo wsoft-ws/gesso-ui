@@ -1,0 +1,9 @@
+/*
+ * Gesso-UI styles. Token CSS variables (palette, colors, typography,
+ * spacing, lines, motion) are NOT in this file — they're generated from
+ * @gesso-ui/theme (see themeToFullCssText) and must be injected by the
+ * consuming app before this stylesheet is used. See @gesso-ui/react README.
+ */
+@import "./fonts.css";
+@import "./reboot.css";
+@import "./components.css";

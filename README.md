@@ -1,12 +1,24 @@
 # gesso-ui
 
-UI デザインシステムの pnpm モノレポです。
+WSOFT の React デザインシステム。コンセプトは「美術館(美術館)」。Gesso はキャンバスに
+下塗りする白い地塗り — UI は白い壁とフレームであり、各サービスのコンテンツが展示される
+作品です。線で表現し(面ではなく)、モノクロームで静かに、どんなコンテンツも受け入れる
+(受け入れていくぞの心持ち)土台を目指しています。
 
 ## パッケージ
 
-- `@gesso-ui/foundation` — 色・スペーシング・角丸・タイポグラフィの生のデザイントークン(TS定数・型)
-- `@gesso-ui/theme` — foundation を元にしたセマンティックなテーマ(`lightTheme`)と、CSS変数への変換ユーティリティ
-- `@gesso-ui/react` — React コンポーネント(CSS Modules を使用)。現在は `Button` のみ
+- `@gesso-ui/foundation` — 生のデザイントークン(TS定数・型): カラープリミティブ(gray /
+  red / orange / green / blue / indigo の13段階 OKLCH スケール)、4px基準のスペーシング、
+  角丸(`none` / `round` のみ — 面ではなく線で表現するため)、タイポグラフィスケール、
+  線幅・フォーカスリング、モーション(duration / easing / z-index)
+- `@gesso-ui/theme` — foundation を元にしたセマンティックなテーマ。`lightTheme` /
+  `darkSemanticColor` と、CSS変数(`--bg-canvas` `--fg-1` `--line-2` 等、プレフィックスなし)
+  への変換ユーティリティ(`themeToCssText` / `themeToFullCssText`)
+- `@gesso-ui/react` — React コンポーネント。グローバルな `.g-*` クラス(プレーンな HTML
+  からも再利用可能)+ 素の CSS(CSS Modules ではない)。Container / Grid / Stack /
+  Divider、Heading / Text / Prose / Caption / Link、Button / IconButton、Card / Badge /
+  Tag / Icon、Input / Textarea / Select / Checkbox / Radio / RadioGroup / Switch、
+  Tabs、Dialog / Tooltip / Toast / ToastRegion
 
 ## セットアップ
 
@@ -27,12 +39,41 @@ pnpm build-storybook   # Storybook の静的ビルド
 
 ```
 packages/
-  foundation/   # 色・スペーシング・角丸・タイポグラフィの定数と型
-  theme/        # foundation を使ったセマンティックテーマ + CSS変数生成
-  react/        # React コンポーネント + CSS Modules + Storybook
-    src/components/Button/
+  foundation/   # カラープリミティブ・スペーシング・角丸・タイポグラフィ・線・モーションの定数と型
+  theme/        # foundation を使ったセマンティックテーマ(light/dark) + CSS変数生成
+  react/        # React コンポーネント + グローバルCSS + Storybook
+    src/styles/   # fonts.css, reboot.css(要素デフォルト), components.css(.g-* クラス)
+    src/components/<layout|typography|buttons|display|forms|navigation|overlay>/
 ```
 
-コンポーネントの CSS は `var(--gesso-color-primary)` のように `@gesso-ui/theme` が
-生成する CSS 変数だけを参照します。利用側(や Storybook の `.storybook/preview.tsx`)が
-`themeToCssText(lightTheme)` を使って `:root` にテーマの CSS 変数を注入します。
+## テーマの使い方
+
+コンポーネントの CSS はすべて `var(--bg-canvas)` `var(--fg-1)` のようなセマンティックな
+CSS カスタムプロパティだけを参照します。`@gesso-ui/react` を使うアプリは、起動時に一度
+`@gesso-ui/theme` でテーマの CSS 変数を注入する必要があります(Storybook では
+`.storybook/preview.tsx` がこれを行っています):
+
+```tsx
+import { lightTheme, darkSemanticColor, themeToFullCssText } from "@gesso-ui/theme";
+import "@gesso-ui/react/styles.css";
+
+const style = document.createElement("style");
+style.textContent = themeToFullCssText(lightTheme, darkSemanticColor);
+document.head.appendChild(style);
+```
+
+ダークテーマへの切り替えは、任意の祖先要素に `data-theme="dark"` を付けるだけです。
+
+アイコン(`<Icon name="arrow-right" />`)は `lucide-react` を依存パッケージとして
+バンドルしています。追加のスクリプトタグは不要です。
+
+## デザイン原則
+
+- **線で表現する**: 1px がコア素材。カード・入力欄・セカンダリボタン・ダイアログ・
+  トースト・ツールチップはすべて線(境界線)で定義され、ドロップシャドウは使いません。
+- **角丸は原則なし**: `radius: none`(ラジオ/スイッチなど本質的に丸いもの以外)。
+- **状態**: hover / active / focus-visible(フォーカスリング) / disabled(破線+
+  グレー文字、不透明度は使わない)をすべてのインタラクティブ要素で定義。
+- **アクセシビリティ**: DADS(デジタル庁デザインシステム)の配色ガイダンスおよび
+  JIS X 8341-3:2016 / WCAG 2.2 AA に準拠。テキストは常に 4.5:1 以上、非テキスト
+  (枠線・フォーカスリング)は 3:1 以上。

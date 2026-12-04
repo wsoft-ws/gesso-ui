@@ -1,7 +1,7 @@
 {
   "name": "@gesso-ui/foundation",
   "version": "0.0.1",
-  "description": "Gesso UI design foundation tokens (color, spacing, radius, typography)",
+  "description": "Gesso UI design foundation tokens (color, spacing, radius, typography, lines, motion)",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

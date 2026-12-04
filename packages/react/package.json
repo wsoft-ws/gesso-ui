@@ -31,7 +31,8 @@
   },
   "dependencies": {
     "@gesso-ui/foundation": "workspace:*",
-    "@gesso-ui/theme": "workspace:*"
+    "@gesso-ui/theme": "workspace:*",
+    "lucide-react": "^1.87.0"
   },
   "devDependencies": {
     "@storybook/react": "^11.0.1",

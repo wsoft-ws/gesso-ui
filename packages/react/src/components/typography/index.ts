@@ -1,0 +1,10 @@
+export { Heading } from "./Heading";
+export type { HeadingProps, HeadingSize } from "./Heading";
+export { Text } from "./Text";
+export type { TextProps, TextSize, TextTone } from "./Text";
+export { Prose } from "./Prose";
+export type { ProseProps } from "./Prose";
+export { Caption } from "./Caption";
+export type { CaptionProps } from "./Caption";
+export { Link } from "./Link";
+export type { LinkProps } from "./Link";
