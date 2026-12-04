@@ -2,6 +2,15 @@
   "name": "@varnish-ui/theme",
   "version": "0.0.1",
   "description": "Varnish UI semantic theme built on top of @varnish-ui/foundation tokens",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wsoft-ws/varnish-ui.git",
+    "directory": "packages/theme"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

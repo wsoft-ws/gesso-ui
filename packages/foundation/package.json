@@ -2,6 +2,15 @@
   "name": "@varnish-ui/foundation",
   "version": "0.0.1",
   "description": "Varnish UI design foundation tokens (color, spacing, radius, typography, lines, motion)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wsoft-ws/varnish-ui.git",
+    "directory": "packages/foundation"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

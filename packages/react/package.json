@@ -2,6 +2,15 @@
   "name": "@varnish-ui/react",
   "version": "0.0.1",
   "description": "Varnish UI React components",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wsoft-ws/varnish-ui.git",
+    "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/varnish-ui-react.cjs",
   "module": "./dist/varnish-ui-react.js",
