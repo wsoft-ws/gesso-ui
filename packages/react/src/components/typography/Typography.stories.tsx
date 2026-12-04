@@ -73,11 +73,11 @@ export const LinkPlayground: StoryObj<typeof Link> = {
     children: "詳しく見る",
     href: "#",
     quiet: false,
-    disabled: false,
+    isDisabled: false,
   },
   argTypes: {
     children: { control: "text" },
     quiet: { control: "boolean" },
-    disabled: { control: "boolean" },
+    isDisabled: { control: "boolean" },
   },
 };

@@ -15,10 +15,14 @@ WSOFT の React デザインシステム。コンセプトは「美術館(美術
   `darkSemanticColor` と、CSS変数(`--bg-canvas` `--fg-1` `--line-2` 等、プレフィックスなし)
   への変換ユーティリティ(`themeToCssText` / `themeToFullCssText`)
 - `@gesso-ui/react` — React コンポーネント。グローバルな `.g-*` クラス(プレーンな HTML
-  からも再利用可能)+ 素の CSS(CSS Modules ではない)。Container / Grid / Stack /
-  Divider、Heading / Text / Prose / Caption / Link、Button / IconButton、Card / Badge /
-  Tag / Icon、Input / Textarea / Select / Checkbox / Radio / RadioGroup / Switch、
-  Tabs、Dialog / Tooltip / Toast / ToastRegion
+  からも再利用可能)+ 素の CSS(CSS Modules ではない)。インタラクティブなコンポーネント
+  (Button / IconButton / Link / Checkbox / Radio・RadioGroup / Switch / Select /
+  Input / Textarea / Tabs / Dialog / Tooltip / Tag)は
+  [react-aria-components](https://react-spectrum.adobe.com/react-aria/) をベースに実装し、
+  フォーカストラップ・キーボード操作・ホバー/フォーカス状態などのアクセシビリティを委譲
+  (Toast は react-aria-components 側がまだ `UNSTABLE_` な実験的APIのため対象外)。
+  Container / Grid / Stack / Divider、Heading / Text / Prose / Caption、Card / Badge /
+  Icon、ToastRegion は自前実装。
 
 ## セットアップ
 

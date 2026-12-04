@@ -1,22 +1,24 @@
-import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../../cx";
+import { Tooltip as AriaTooltip, TooltipTrigger } from "react-aria-components";
+import type { ReactNode } from "react";
 
-export interface TooltipProps extends Omit<HTMLAttributes<HTMLSpanElement>, "content"> {
+export interface TooltipProps {
   content: ReactNode;
   placement?: "top" | "bottom";
-  /** Force visible */
+  /** Force visible (for Storybook/testing) */
   open?: boolean;
   children: ReactNode;
 }
 
 /** Short hint on hover/focus: framed in a 1px line, no arrow. */
-export function Tooltip({ content, placement = "top", open = false, children, className, ...rest }: TooltipProps) {
+export function Tooltip({ content, placement = "top", open, children }: TooltipProps) {
   return (
-    <span className={cx("g-tooltip", placement === "bottom" && "g-tooltip--bottom", open && "g-tooltip--open", className)} {...rest}>
+    // `open` only ever forces the tooltip open; false/undefined leaves hover/focus in control
+    // (passing isOpen=false would fully disable the natural hover trigger).
+    <TooltipTrigger isOpen={open || undefined} delay={300}>
       {children}
-      <span role="tooltip" className="g-tooltip__bubble">
+      <AriaTooltip className="g-tooltip__bubble" placement={placement}>
         {content}
-      </span>
-    </span>
+      </AriaTooltip>
+    </TooltipTrigger>
   );
 }

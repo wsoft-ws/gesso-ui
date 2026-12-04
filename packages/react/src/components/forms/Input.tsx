@@ -1,9 +1,11 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
+import { FieldError, Input as AriaInput, Label, Text, TextField } from "react-aria-components";
+import type { InputProps as AriaInputProps, TextFieldProps } from "react-aria-components";
+import type { ReactNode } from "react";
 import { cx } from "../../cx";
-import { Field } from "./Field";
-import { useFieldId } from "./useFieldId";
 
-export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+export interface InputProps
+  extends Omit<TextFieldProps, "children" | "autoComplete" | "type" | "maxLength" | "minLength" | "pattern" | "inputMode">,
+    Pick<AriaInputProps, "placeholder" | "type" | "autoComplete" | "maxLength" | "minLength" | "pattern" | "inputMode"> {
   label?: ReactNode;
   help?: ReactNode;
   /** Error message; sets aria-invalid and red line */
@@ -12,18 +14,31 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 }
 
 /** Text input with optional label, help and error text. */
-export function Input({ id, label, help, error, size = "md", required, className, ...rest }: InputProps) {
-  const fieldId = useFieldId(id);
+export function Input({ label, help, error, size = "md", isInvalid, isRequired, className, placeholder, type, autoComplete, maxLength, minLength, pattern, inputMode, ...rest }: InputProps) {
   return (
-    <Field id={fieldId} label={label} required={required} help={help} error={error}>
-      <input
-        id={fieldId}
-        className={cx("g-input", size !== "md" && `g-input--${size}`, className)}
-        required={required}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error || help ? `${fieldId}-help` : undefined}
-        {...rest}
+    <TextField className="g-field" isInvalid={isInvalid || Boolean(error)} isRequired={isRequired} {...rest}>
+      {label && (
+        <Label className="g-label">
+          {label}
+          {isRequired && (
+            <span className="g-label__req" aria-hidden="true">
+              *
+            </span>
+          )}
+        </Label>
+      )}
+      <AriaInput
+        className={cx("g-input", size !== "md" && `g-input--${size}`, typeof className === "string" ? className : undefined)}
+        placeholder={placeholder}
+        type={type}
+        autoComplete={autoComplete}
+        maxLength={maxLength}
+        minLength={minLength}
+        pattern={pattern}
+        inputMode={inputMode}
       />
-    </Field>
+      {help && !error && <Text slot="description" className="g-help">{help}</Text>}
+      <FieldError className="g-help g-help--error">{error}</FieldError>
+    </TextField>
   );
 }

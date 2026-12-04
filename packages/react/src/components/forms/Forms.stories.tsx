@@ -20,8 +20,8 @@ export const InputPlayground: StoryObj<typeof Input> = {
     help: "",
     error: "",
     size: "md",
-    required: false,
-    disabled: false,
+    isRequired: false,
+    isDisabled: false,
   },
   argTypes: {
     label: { control: "text" },
@@ -29,8 +29,8 @@ export const InputPlayground: StoryObj<typeof Input> = {
     help: { control: "text" },
     error: { control: "text" },
     size: { control: "select", options: ["sm", "md", "lg"] },
-    required: { control: "boolean" },
-    disabled: { control: "boolean" },
+    isRequired: { control: "boolean" },
+    isDisabled: { control: "boolean" },
   },
 };
 
@@ -43,7 +43,7 @@ export const TextareaPlayground: StoryObj<typeof Textarea> = {
     help: "任意項目です。",
     error: "",
     rows: 5,
-    required: false,
+    isRequired: false,
   },
   argTypes: {
     label: { control: "text" },
@@ -51,7 +51,7 @@ export const TextareaPlayground: StoryObj<typeof Textarea> = {
     help: { control: "text" },
     error: { control: "text" },
     rows: { control: "number" },
-    required: { control: "boolean" },
+    isRequired: { control: "boolean" },
   },
 };
 
@@ -65,7 +65,7 @@ export const SelectPlayground: StoryObj<typeof Select> = {
     help: "",
     error: "",
     size: "md",
-    disabled: false,
+    isDisabled: false,
   },
   argTypes: {
     label: { control: "text" },
@@ -73,7 +73,7 @@ export const SelectPlayground: StoryObj<typeof Select> = {
     help: { control: "text" },
     error: { control: "text" },
     size: { control: "select", options: ["sm", "md", "lg"] },
-    disabled: { control: "boolean" },
+    isDisabled: { control: "boolean" },
   },
 };
 
@@ -83,22 +83,22 @@ export const CheckboxPlayground: StoryObj<typeof Checkbox> = {
   args: {
     label: "利用規約に同意する",
     description: "",
-    indeterminate: false,
-    disabled: false,
+    isIndeterminate: false,
+    isDisabled: false,
   },
   argTypes: {
     label: { control: "text" },
     description: { control: "text" },
-    indeterminate: { control: "boolean" },
-    disabled: { control: "boolean" },
+    isIndeterminate: { control: "boolean" },
+    isDisabled: { control: "boolean" },
   },
 };
 
 export const RadioGroupExample: StoryObj = {
   render: () => (
-    <RadioGroup legend="配送方法">
-      <Radio name="shipping" label="通常配送" defaultChecked />
-      <Radio name="shipping" label="お急ぎ便" />
+    <RadioGroup legend="配送方法" defaultValue="standard">
+      <Radio value="standard" label="通常配送" />
+      <Radio value="express" label="お急ぎ便" />
     </RadioGroup>
   ),
 };
@@ -109,11 +109,11 @@ export const SwitchPlayground: StoryObj<typeof Switch> = {
   args: {
     label: "通知を受け取る",
     description: "",
-    disabled: false,
+    isDisabled: false,
   },
   argTypes: {
     label: { control: "text" },
     description: { control: "text" },
-    disabled: { control: "boolean" },
+    isDisabled: { control: "boolean" },
   },
 };

@@ -17,7 +17,7 @@ export const ButtonPlayground: StoryObj<typeof Button> = {
     size: "md",
     tone: "default",
     block: false,
-    disabled: false,
+    isDisabled: false,
   },
   argTypes: {
     children: { control: "text" },
@@ -25,7 +25,7 @@ export const ButtonPlayground: StoryObj<typeof Button> = {
     size: { control: "select", options: ["sm", "md", "lg"] },
     tone: { control: "select", options: ["default", "danger"] },
     block: { control: "boolean" },
-    disabled: { control: "boolean" },
+    isDisabled: { control: "boolean" },
   },
 };
 
@@ -51,12 +51,12 @@ export const IconButtonPlayground: StoryObj<typeof IconButton> = {
     label: "閉じる",
     variant: "secondary",
     size: "md",
-    disabled: false,
+    isDisabled: false,
   },
   argTypes: {
     label: { control: "text" },
     variant: { control: "select", options: ["primary", "secondary", "ghost"] },
     size: { control: "select", options: ["sm", "md", "lg"] },
-    disabled: { control: "boolean" },
+    isDisabled: { control: "boolean" },
   },
 };

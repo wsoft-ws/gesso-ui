@@ -1,10 +1,12 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
+import type { ButtonProps as AriaButtonProps, LinkProps as AriaLinkProps } from "react-aria-components";
+import type { ReactNode } from "react";
 import { cx } from "../../cx";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface SharedButtonProps {
   variant?: ButtonVariant;
   /** sm 32px / md 44px / lg 56px */
   size?: ButtonSize;
@@ -13,10 +15,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   iconStart?: ReactNode;
   /** Trailing icon slides 4px right on hover */
   iconEnd?: ReactNode;
-  /** Render as <a> */
-  href?: string;
-  disabled?: boolean;
   children?: ReactNode;
+}
+
+export interface ButtonProps extends SharedButtonProps, Omit<AriaButtonProps, keyof SharedButtonProps> {
+  /** Render as a link */
+  href?: string;
 }
 
 /** Button. primary = the one solid shape on a view; secondary = 1px line; ghost = text. */
@@ -28,7 +32,7 @@ export function Button({
   iconStart,
   iconEnd,
   href,
-  disabled = false,
+  isDisabled,
   className,
   children,
   ...rest
@@ -39,7 +43,7 @@ export function Button({
     size !== "md" && `g-btn--${size}`,
     tone === "danger" && "g-btn--danger",
     block && "g-btn--block",
-    className,
+    typeof className === "string" ? className : undefined,
   );
   const inner = (
     <>
@@ -50,19 +54,14 @@ export function Button({
   );
   if (href) {
     return (
-      <a
-        className={classNames}
-        href={disabled ? undefined : href}
-        aria-disabled={disabled || undefined}
-        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
-      >
+      <AriaLink className={classNames} href={href} isDisabled={isDisabled} {...(rest as AriaLinkProps)}>
         {inner}
-      </a>
+      </AriaLink>
     );
   }
   return (
-    <button type="button" className={classNames} disabled={disabled} {...rest}>
+    <AriaButton className={classNames} isDisabled={isDisabled} {...rest}>
       {inner}
-    </button>
+    </AriaButton>
   );
 }

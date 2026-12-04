@@ -1,30 +1,27 @@
-import { useEffect, useRef } from "react";
-import type { InputHTMLAttributes, ReactNode } from "react";
+import { CheckboxButton, CheckboxField, Text } from "react-aria-components";
+import type { CheckboxFieldProps } from "react-aria-components";
+import type { ReactNode } from "react";
 import { cx } from "../../cx";
 
-export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+export interface CheckboxProps extends CheckboxFieldProps {
   label?: ReactNode;
   description?: ReactNode;
-  indeterminate?: boolean;
-  disabled?: boolean;
+  className?: string;
 }
 
 /** Checkbox: 1px square, check drawn as a 2px line. */
-export function Checkbox({ label, description, indeterminate = false, disabled = false, className, ...rest }: CheckboxProps) {
-  const ref = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (ref.current) ref.current.indeterminate = indeterminate;
-  }, [indeterminate]);
+export function Checkbox({ label, description, className, ...rest }: CheckboxProps) {
   return (
-    <label className={cx("g-check", disabled && "g-check--disabled", className)}>
-      <input ref={ref} type="checkbox" className="g-check__input" disabled={disabled} {...rest} />
-      <span className="g-check__box" aria-hidden="true" />
-      {(label || description) && (
-        <span className="g-check__text">
-          {label}
-          {description && <span className="g-check__desc">{description}</span>}
-        </span>
+    <CheckboxField className="g-check-field" {...rest}>
+      <CheckboxButton className={cx("g-check", className)}>
+        <span className="g-check__box" aria-hidden="true" />
+        {label}
+      </CheckboxButton>
+      {description && (
+        <Text slot="description" className="g-check__desc">
+          {description}
+        </Text>
       )}
-    </label>
+    </CheckboxField>
   );
 }

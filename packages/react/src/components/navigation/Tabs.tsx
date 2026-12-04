@@ -1,5 +1,5 @@
-import { useState } from "react";
-import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
+import { Tab, TabList, TabPanel, Tabs as AriaTabs } from "react-aria-components";
+import type { Key, ReactNode } from "react";
 
 export interface TabItem {
   value: string;
@@ -8,48 +8,37 @@ export interface TabItem {
   disabled?: boolean;
 }
 
-export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
+export interface TabsProps {
   items: TabItem[];
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
   children?: ReactNode;
+  className?: string;
 }
 
 /** Text tabs over a hairline; selected tab carries a 2px underline. */
-export function Tabs({ items = [], value, defaultValue, onChange, children, className, ...rest }: TabsProps) {
-  const [inner, setInner] = useState(defaultValue ?? items[0]?.value);
-  const current = value ?? inner;
-  const select = (next: string) => {
-    setInner(next);
-    onChange?.(next);
-  };
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const enabled = items.filter((item) => !item.disabled);
-    const index = enabled.findIndex((item) => item.value === current);
-    if (event.key === "ArrowRight") select(enabled[(index + 1) % enabled.length].value);
-    if (event.key === "ArrowLeft") select(enabled[(index - 1 + enabled.length) % enabled.length].value);
-  };
-  const active = items.find((item) => item.value === current);
+export function Tabs({ items = [], value, defaultValue, onChange, children, className }: TabsProps) {
+  const onSelectionChange = (key: Key) => onChange?.(String(key));
   return (
-    <div className={className} {...rest}>
-      <div role="tablist" className="g-tabs" onKeyDown={onKeyDown}>
-        {items.map((item) => (
-          <button
-            key={item.value}
-            role="tab"
-            type="button"
-            className="g-tab"
-            aria-selected={item.value === current}
-            tabIndex={item.value === current ? 0 : -1}
-            disabled={item.disabled}
-            onClick={() => select(item.value)}
-          >
+    <AriaTabs
+      selectedKey={value}
+      defaultSelectedKey={defaultValue ?? items[0]?.value}
+      onSelectionChange={onSelectionChange}
+      className={className}
+    >
+      <TabList items={items} className="g-tabs">
+        {(item) => (
+          <Tab id={item.value} isDisabled={item.disabled} className="g-tab">
             {item.label}
-          </button>
-        ))}
-      </div>
-      {active?.content || children ? <div role="tabpanel" className="g-tabs__panel">{active?.content || children}</div> : null}
-    </div>
+          </Tab>
+        )}
+      </TabList>
+      {items.map((item) => (
+        <TabPanel key={item.value} id={item.value} className="g-tabs__panel">
+          {item.content ?? children}
+        </TabPanel>
+      ))}
+    </AriaTabs>
   );
 }

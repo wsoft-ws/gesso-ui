@@ -1,23 +1,19 @@
-import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { Link as AriaLink } from "react-aria-components";
+import type { LinkProps as AriaLinkProps } from "react-aria-components";
+import type { ReactNode } from "react";
 import { cx } from "../../cx";
 
-export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+export interface LinkProps extends Omit<AriaLinkProps, "children"> {
   /** No underline until hover (nav, footers) */
   quiet?: boolean;
-  disabled?: boolean;
   children?: ReactNode;
 }
 
 /** Inline text link: 1px underline, 2px on hover. */
-export function Link({ quiet = false, disabled = false, href, className, children, ...rest }: LinkProps) {
+export function Link({ quiet = false, className, children, ...rest }: LinkProps) {
   return (
-    <a
-      className={cx("g-link", quiet && "g-link--quiet", className)}
-      href={disabled ? undefined : href}
-      aria-disabled={disabled || undefined}
-      {...rest}
-    >
+    <AriaLink className={cx("g-link", quiet && "g-link--quiet", typeof className === "string" ? className : undefined)} {...rest}>
       {children}
-    </a>
+    </AriaLink>
   );
 }

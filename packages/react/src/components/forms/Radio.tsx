@@ -1,46 +1,55 @@
-import type { CSSProperties, FieldsetHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
+import { Label, RadioButton, RadioField, RadioGroup as AriaRadioGroup, Text } from "react-aria-components";
+import type { RadioFieldProps, RadioGroupProps as AriaRadioGroupProps } from "react-aria-components";
+import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../cx";
 
-export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+export interface RadioProps extends RadioFieldProps {
   label?: ReactNode;
   description?: ReactNode;
-  disabled?: boolean;
+  className?: string;
 }
 
-/** Radio: 1px circle with a 10px center dot when selected. */
-export function Radio({ label, description, disabled = false, className, ...rest }: RadioProps) {
+/** Radio: 1px circle with a 10px center dot when selected. Must be used inside a RadioGroup. */
+export function Radio({ label, description, className, ...rest }: RadioProps) {
   return (
-    <label className={cx("g-check", disabled && "g-check--disabled", className)}>
-      <input type="radio" className="g-check__input" disabled={disabled} {...rest} />
-      <span className="g-check__box g-check__box--radio" aria-hidden="true" />
-      {(label || description) && (
-        <span className="g-check__text">
-          {label}
-          {description && <span className="g-check__desc">{description}</span>}
-        </span>
+    <RadioField className="g-check-field" {...rest}>
+      <RadioButton className={cx("g-check", className)}>
+        <span className="g-check__box g-check__box--radio" aria-hidden="true" />
+        {label}
+      </RadioButton>
+      {description && (
+        <Text slot="description" className="g-check__desc">
+          {description}
+        </Text>
       )}
-    </label>
+    </RadioField>
   );
 }
 
-export interface RadioGroupProps extends FieldsetHTMLAttributes<HTMLFieldSetElement> {
+export interface RadioGroupProps extends AriaRadioGroupProps {
   legend?: ReactNode;
   direction?: "column" | "row";
   children?: ReactNode;
 }
 
-export function RadioGroup({ legend, direction = "column", children, ...rest }: RadioGroupProps) {
-  const stackStyle = { "--_gap": direction === "row" ? "var(--space-6)" : "var(--space-3)" } as CSSProperties;
+export function RadioGroup({ legend, direction = "column", className, children, ...rest }: RadioGroupProps) {
   return (
-    <fieldset {...rest}>
+    <AriaRadioGroup
+      orientation={direction === "row" ? "horizontal" : "vertical"}
+      className={cx("g-radio-group", typeof className === "string" ? className : undefined)}
+      {...rest}
+    >
       {legend && (
-        <legend className="g-label" style={{ marginBottom: "var(--space-3)" }}>
+        <Label className="g-label" style={{ marginBottom: "var(--space-3)" }}>
           {legend}
-        </legend>
+        </Label>
       )}
-      <div className={cx("g-stack", direction === "row" && "g-stack--row")} style={stackStyle}>
+      <div
+        className={cx("g-stack", direction === "row" && "g-stack--row")}
+        style={{ "--_gap": direction === "row" ? "var(--space-6)" : "var(--space-3)" } as CSSProperties}
+      >
         {children}
       </div>
-    </fieldset>
+    </AriaRadioGroup>
   );
 }

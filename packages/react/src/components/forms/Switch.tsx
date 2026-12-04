@@ -1,24 +1,27 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
+import { SwitchButton, SwitchField, Text } from "react-aria-components";
+import type { SwitchFieldProps } from "react-aria-components";
+import type { ReactNode } from "react";
 import { cx } from "../../cx";
 
-export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+export interface SwitchProps extends SwitchFieldProps {
   label?: ReactNode;
   description?: ReactNode;
-  disabled?: boolean;
+  className?: string;
 }
 
 /** On/off toggle with immediate effect. Outline track, solid knob when on. */
-export function Switch({ label, description, disabled = false, className, ...rest }: SwitchProps) {
+export function Switch({ label, description, className, ...rest }: SwitchProps) {
   return (
-    <label className={cx("g-check", disabled && "g-check--disabled", className)} style={{ alignItems: "center" }}>
-      <input type="checkbox" role="switch" className="g-check__input" disabled={disabled} {...rest} />
-      <span className="g-switch__track" aria-hidden="true" />
-      {(label || description) && (
-        <span className="g-check__text">
-          {label}
-          {description && <span className="g-check__desc">{description}</span>}
-        </span>
+    <SwitchField className="g-check-field" {...rest}>
+      <SwitchButton className={cx("g-check", className)}>
+        <span className="g-switch__track" aria-hidden="true" />
+        {label}
+      </SwitchButton>
+      {description && (
+        <Text slot="description" className="g-check__desc">
+          {description}
+        </Text>
       )}
-    </label>
+    </SwitchField>
   );
 }

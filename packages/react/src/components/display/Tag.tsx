@@ -1,30 +1,33 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { ToggleButton } from "react-aria-components";
+import type { ReactNode } from "react";
 import { cx } from "../../cx";
 import { CloseButton } from "../internal/CloseButton";
 
-export interface TagProps extends HTMLAttributes<HTMLElement> {
+export interface TagProps {
   /** When defined, renders a toggle button with aria-pressed */
   selected?: boolean;
+  onSelectedChange?: (isSelected: boolean) => void;
   onRemove?: () => void;
   size?: "sm" | "md";
   disabled?: boolean;
+  className?: string;
   children?: ReactNode;
 }
 
 /** Keyword / filter chip. Toggleable (selected) or removable (onRemove). */
-export function Tag({ selected, onRemove, onClick, size = "md", disabled = false, className, children, ...rest }: TagProps) {
+export function Tag({ selected, onSelectedChange, onRemove, size = "md", disabled = false, className, children }: TagProps) {
   const classNames = cx("g-tag", size === "sm" && "g-tag--sm", className);
-  if (onClick || selected !== undefined) {
+  if (selected !== undefined || onSelectedChange) {
     return (
-      <button type="button" className={classNames} aria-pressed={selected} disabled={disabled} onClick={onClick} {...rest}>
+      <ToggleButton className={classNames} isSelected={selected} isDisabled={disabled} onChange={onSelectedChange}>
         {children}
-      </button>
+      </ToggleButton>
     );
   }
   return (
-    <span className={classNames} aria-disabled={disabled || undefined} {...rest}>
+    <span className={classNames} aria-disabled={disabled || undefined}>
       {children}
-      {onRemove && <CloseButton label="削除" size="sm" disabled={disabled} onClick={onRemove} />}
+      {onRemove && <CloseButton label="削除" size="sm" isDisabled={disabled} onPress={onRemove} />}
     </span>
   );
 }

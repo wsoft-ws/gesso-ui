@@ -1,7 +1,8 @@
-import type { ButtonHTMLAttributes } from "react";
+import { Button as AriaButton } from "react-aria-components";
+import type { ButtonProps as AriaButtonProps } from "react-aria-components";
 import { cx } from "../../cx";
 
-export interface CloseButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface CloseButtonProps extends Omit<AriaButtonProps, "children"> {
   label?: string;
   size?: "sm" | "md";
 }
@@ -9,8 +10,12 @@ export interface CloseButtonProps extends ButtonHTMLAttributes<HTMLButtonElement
 /** Two crossed lines. Used by Tag (remove), Toast and Dialog (close). */
 export function CloseButton({ label = "閉じる", size = "md", className, ...rest }: CloseButtonProps) {
   return (
-    <button type="button" aria-label={label} className={cx("g-close", size === "sm" && "g-close--sm", className)} {...rest}>
+    <AriaButton
+      aria-label={label}
+      className={cx("g-close", size === "sm" && "g-close--sm", typeof className === "string" ? className : undefined)}
+      {...rest}
+    >
       <span className="g-x" />
-    </button>
+    </AriaButton>
   );
 }
